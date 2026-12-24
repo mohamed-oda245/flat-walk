@@ -139,6 +139,28 @@
     border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer;
   }
   #msg button:focus-visible, #stick:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* assistant */
+  #ask { position: fixed; z-index: 45; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    background: var(--accent); color: #14110b; border: 0; border-radius: 999px; padding: 11px 18px;
+    font: inherit; font-size: 14px; font-weight: 600; }
+  #ask.on { display: block; }
+  #askp { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; display: none;
+    background: rgba(12,14,18,.96); border-top: 1px solid var(--line); padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+    backdrop-filter: blur(10px); }
+  #askp.on { display: block; }
+  #asklog { max-height: 34vh; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+  .bub { font-size: 13.5px; line-height: 1.65; padding: 9px 12px; border-radius: 14px; max-width: 86%; }
+  .bub.q { align-self: flex-start; background: rgba(242,239,233,.10); color: var(--dim); }
+  .bub.a { align-self: flex-end; background: rgba(217,183,121,.16); color: var(--ink); border: 1px solid rgba(217,183,121,.28); }
+  .bub.src { font-size: 11px; color: var(--dim); background: transparent; padding: 0 4px; }
+  #askrow { display: flex; gap: 8px; }
+  #askin { flex: 1; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); }
+  #asksend { font: inherit; font-size: 14px; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--accent); color: #14110b; font-weight: 600; }
+  #chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+  .chip { font: inherit; font-size: 12px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--dim); }
 </style>
 </head>
 <body>
@@ -169,6 +191,24 @@
 <button id="back" type="button" aria-label="ارجع إلى الخارج">↩ الخارج</button>
 
 <button id="enter" type="button">ادخل الشقة</button>
+
+
+<button id="ask" type="button" aria-label="اسأل عن الوحدة">اسأل عن الوحدة</button>
+<div id="askp" role="dialog" aria-label="مساعد الوحدة">
+  <div id="asklog" aria-live="polite"></div>
+  <div id="chips">
+    <button class="chip" type="button">السعر كام؟</button>
+    <button class="chip" type="button">المساحة؟</button>
+    <button class="chip" type="button">كام أوضة؟</button>
+    <button class="chip" type="button">متاح امتى؟</button>
+    <button class="chip" type="button">خدني للشباك</button>
+    <button class="chip" type="button">خدني للباب</button>
+  </div>
+  <div id="askrow">
+    <input id="askin" type="text" inputmode="text" placeholder="اسأل عن السعر أو المساحة أو قول خدني للشباك" aria-label="سؤالك">
+    <button id="asksend" type="button">اسأل</button>
+  </div>
+</div>
 
 <div id="fade"></div>
 
