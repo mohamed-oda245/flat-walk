@@ -264,14 +264,20 @@
       "key": "master",
       "label": "أوضة النوم الرئيسية",
       "url": "bedroom-4096.jpg",
-      "yaw": -112,
+      "yaw": 175,
       "pitch": -4,
       "hotspots": [
         {
           "to": "living",
-          "yaw": -160,
+          "yaw": -95,
           "pitch": -6,
           "label": "الريسبشن"
+        },
+        {
+          "to": "kitchen",
+          "yaw": -140,
+          "pitch": -6,
+          "label": "المطبخ"
         }
       ]
     },
