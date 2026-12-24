@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>مشي في الشقة — نموذج أولي</title>
+<style>
+  :root {
+    --ink: #f2efe9;
+    --dim: #b9b3a8;
+    --panel: rgba(14, 17, 22, 0.82);
+    --line: rgba(242, 239, 233, 0.16);
+    --accent: #d9b779;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #0e1116; color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #view:active { cursor: grabbing; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+
+  /* boot overlay: a 12 MB demo must never look stuck */
+  #boot { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    background: #0e1116; transition: opacity .5s ease; }
+  #boot.done { opacity: 0; pointer-events: none; }
+  .boot-inner { width: min(78vw, 300px); text-align: center; color: var(--ink); }
+  .boot-title { font-size: 15px; letter-spacing: .02em; color: var(--dim); margin-bottom: 14px; }
+  .boot-pct { font-size: 44px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .boot-pc { font-size: 18px; font-weight: 400; color: var(--dim); margin-inline-start: 2px; }
+  .boot-track { height: 3px; background: rgba(242,239,233,0.14); border-radius: 2px; margin: 16px 0 10px; overflow: hidden; }
+  #boot-fill { height: 100%; width: 0%; background: var(--accent); transition: width .18s linear; }
+  .boot-mb { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .boot-note { font-size: 11.5px; color: var(--dim); margin-top: 10px; opacity: .8; }
+
+  /* hairline load bar */
+  #load { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: rgba(242,239,233,0.12); z-index: 40; transition: opacity .4s; }
+  #bar { height: 100%; width: 0%; background: var(--accent); transition: width .18s linear; }
+  #load.done { opacity: 0; }
+
+  /* hint line */
+  #hint {
+    position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px; font-size: 13.5px; line-height: 1.5; color: var(--ink);
+    backdrop-filter: blur(8px); transition: opacity .6s; white-space: nowrap;
+  }
+  #hint.gone { opacity: 0; pointer-events: none; }
+
+  /* thumb stick */
+  #stick {
+    position: fixed; z-index: 30;
+    left: calc(env(safe-area-inset-left, 0px) + 22px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+    width: 116px; height: 116px; border-radius: 50%;
+    background: rgba(14,17,22,0.42); border: 1px solid var(--line);
+    backdrop-filter: blur(6px); touch-action: none;
+  }
+  #stick::after {
+    content: ""; position: absolute; inset: 50% auto auto 50%; width: 1px; height: 1px;
+  }
+  #thumb {
+    position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+    border-radius: 50%; background: rgba(242,239,233,0.86); border: 1px solid rgba(14,17,22,0.25);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35); transition: transform .06s linear;
+  }
+
+  /* caption while the lift runs */
+  #caption {
+    position: fixed; z-index: 32; left: 50%; transform: translateX(-50%);
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 15px; font-size: 13.5px; color: var(--ink);
+    backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  #caption.on { opacity: 1; }
+
+  /* back to outside */
+  #back {
+    position: fixed; z-index: 32; display: none;
+    right: calc(env(safe-area-inset-right, 0px) + 16px);
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    backdrop-filter: blur(8px); cursor: pointer;
+  }
+  #back.on { display: block; }
+  #back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* enter the unit from the aerial */
+  #enter {
+    position: fixed; z-index: 33; display: none; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+    font: inherit; font-size: 15px; font-weight: 600; padding: 13px 26px; border-radius: 999px;
+    border: 0; background: var(--accent); color: #16120c; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  }
+  #enter.on { display: block; }
+  #enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* seam cover while the camera crosses the plate */
+  #fade { position: fixed; inset: 0; z-index: 34; background: #0b0e12; opacity: 0; pointer-events: none; transition: opacity .18s linear; }
+  #fade.on { opacity: 1; }
+
+  /* stats */
+  #stats {
+    position: fixed; z-index: 31; inset-inline-start: 12px;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; font: 12px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--dim); white-space: pre; direction: ltr; text-align: left;
+    display: none; max-width: 84vw;
+  }
+  #stats.on { display: block; }
+  #stats b { color: var(--ink); font-weight: 600; }
+
+  /* message overlay */
+  #msg {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    align-items: center; justify-content: center; padding: 24px;
+    background: rgba(9, 11, 15, 0.86); text-align: center;
+  }
+  #msg.on { display: flex; }
+  #msg .box { max-width: 380px; }
+  #msg h1 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  #msg p { font-size: 14px; line-height: 1.7; color: var(--dim); margin: 0 0 16px; }
+  #msg button {
+    font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer;
+  }
+  #msg button:focus-visible, #stick:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<h1 class="sr">مشي داخل الشقة — نموذج أولي ثلاثي الأبعاد</h1>
+<p class="sr">استخدم العصا أسفل الشاشة للحركة، واسحب بإصبعك على الشاشة للنظر حولك. على الحاسب: W A S D للحركة وأسهم لوحة المفاتيح للنظر.</p>
+
+<div id="load" role="progressbar" aria-label="تحميل المشهد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-title">مشي في الشقة</div>
+    <div class="boot-pct"><span id="boot-num">0</span><span class="boot-pc">%</span></div>
+    <div class="boot-track"><div id="boot-fill"></div></div>
+    <div class="boot-mb"><span id="boot-mb">0.0 من 5.0 م.ب</span></div>
+    <div class="boot-note">نموذج أولي · صفحة تجربة</div>
+  </div>
+</div>
+
+<canvas id="view" tabindex="0" aria-label="مشهد الشقة ثلاثي الأبعاد. العصا للحركة، والسحب للنظر."></canvas>
+
+<div id="hint">اسحب لتنظر · العصا للحركة</div>
+
+<div id="stick" role="group" aria-label="عصا الحركة"><div id="thumb"></div></div>
+
+<div id="caption" aria-live="polite"></div>
+
+<button id="back" type="button" aria-label="ارجع إلى الخارج">↩ الخارج</button>
+
+<button id="enter" type="button">ادخل الشقة</button>
+
+<div id="fade"></div>
+
+<div id="stats" aria-live="off"></div>
+
+<div id="msg" role="alertdialog" aria-modal="true" aria-labelledby="msg-h">
+  <div class="box">
+    <h1 id="msg-h"></h1>
+    <p id="msg-p"></p>
+    <button id="msg-b" type="button">إعادة التحميل</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module" src="./walker.js"></script>
+</body>
+</html>
