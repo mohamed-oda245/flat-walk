@@ -1,6 +1,6 @@
-# A 360 walk through one apartment, in Arabic
+# A 360 view of one apartment, in Arabic
 
-A page that puts you inside unit A31/A32 at Club Park: drag the panorama to look around, tap the gold circles to move to the next room, and open the plan to see where you are. Built for a buyer who cannot visit, and for an agent who wants to send one link instead of ten photos.
+A 360 view of unit A31/A32 at Club Park, in Arabic: you drag to look around a room, and tap the gold circles to move to the next one. There is no walking here, no arrow keys and no free movement; it is a set of panoramas with hotspots between them, plus a plan view that shows where you are. Built for a buyer who cannot visit, and for an agent who wants to send one link instead of ten photos.
 
 ## What it is
 
