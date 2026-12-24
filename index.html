@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
+<link rel="icon" href="data:,">
 <title>مشي في الشقة — نموذج أولي</title>
 <style>
   :root {
@@ -141,6 +142,7 @@
 </style>
 </head>
 <body>
+<main>
 <h1 class="sr">مشي داخل الشقة — نموذج أولي ثلاثي الأبعاد</h1>
 <p class="sr">استخدم العصا أسفل الشاشة للحركة، واسحب بإصبعك على الشاشة للنظر حولك. على الحاسب: W A S D للحركة وأسهم لوحة المفاتيح للنظر.</p>
 
@@ -179,10 +181,8 @@
     <button id="msg-b" type="button">إعادة التحميل</button>
   </div>
 </div>
+</main>
 
-<script type="importmap">
-{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
-</script>
-<script type="module" src="./walker.js"></script>
+<script type="module" src="./bundle.js"></script>
 </body>
 </html>
