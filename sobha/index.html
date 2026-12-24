@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
+<title>Sample built for Sobha · The Woods Horizon · living area, walkable</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0a08;overflow:hidden;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.ar{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;unicode-bidi:plaintext}
+#pano{position:fixed;inset:0;background:#0b0a08 url(poster.jpg) 50% 50%/cover no-repeat;touch-action:none;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s linear}
+#top{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;
+ padding:calc(env(safe-area-inset-top) + 14px) 16px 30px;
+ background:linear-gradient(to bottom,rgba(6,5,4,.9),rgba(6,5,4,.34) 62%,rgba(6,5,4,0))}
+#top .k{max-width:calc(100% - 104px);color:rgba(255,255,255,.66);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#top .r{max-width:calc(100% - 104px);color:#fff;font-size:18px;font-weight:600;margin-top:4px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+#top .e{max-width:calc(100% - 104px);color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+#tag{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:22;max-width:47%;
+ background:rgba(122,74,12,.92);border:1px solid rgba(255,190,90,.55);color:#ffe8c4;
+ font-size:12px;font-weight:700;line-height:1.3;padding:6px 9px;border-radius:10px;text-align:center}
+#foot{position:fixed;left:0;right:0;bottom:0;z-index:21;pointer-events:none;
+ padding:34px 16px calc(env(safe-area-inset-bottom) + 62px);
+ background:linear-gradient(to top,rgba(6,5,4,.95),rgba(6,5,4,.55) 55%,rgba(6,5,4,0))}
+#foot .en{color:rgba(255,255,255,.68);font-size:12px;line-height:1.45}
+#foot .cr{color:rgba(255,255,255,.7);font-size:12px;line-height:1.4;margin-top:9px}
+#foot .cr a{color:#ffd9a0;text-decoration:none;border-bottom:1px solid rgba(255,217,160,.45);pointer-events:auto}
+#foot .ar{color:rgba(255,255,255,.88);font-size:12.5px;line-height:1.7;margin-top:7px}
+#ask{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:26;cursor:pointer;
+ background:rgba(255,255,255,.94);color:#1b1712;border:0;border-radius:14px;padding:11px 15px;
+ font-size:12.5px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:74vh;display:flex;flex-direction:column;
+ background:rgba(12,11,10,.98);border-top:1px solid rgba(255,255,255,.14);border-radius:18px 18px 0 0;
+ transform:translateY(102%);transition:transform .32s cubic-bezier(.22,.8,.2,1)}
+#sheet.on{transform:translateY(0)}
+#sheet .h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+#sheet .h b{color:#fff;font-size:13px}
+#sheet .src{color:rgba(255,255,255,.6);font-size:12px;line-height:1.45;padding:0 16px 8px}
+#sheet .h span{color:rgba(255,255,255,.55);font-size:11px;cursor:pointer;padding:4px 6px}
+#log{flex:1;overflow:auto;padding:0 16px 8px}
+#log .q{color:#fff;font-size:12.5px;font-weight:600;margin:10px 0 4px}
+#log .a{color:rgba(255,255,255,.78);font-size:12px;line-height:1.55;margin-bottom:8px}
+#log .np{color:#ffcf8a}
+#chips{display:flex;gap:7px;overflow:auto;padding:0 16px 10px}
+#chips button{white-space:nowrap;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+ color:rgba(255,255,255,.85);font-size:11px;padding:7px 11px;border-radius:999px}
+#form{display:flex;gap:8px;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)}
+#q{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+ color:#fff;font-size:13px;padding:11px 12px;outline:none}
+#send{background:#fff;color:#171310;border:0;border-radius:12px;font-weight:700;font-size:12.5px;padding:0 16px}
+#hint{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:19;pointer-events:none;
+ color:rgba(255,255,255,.92);font-size:12px;background:rgba(10,9,8,.62);padding:8px 14px;border-radius:12px;
+ border:1px solid rgba(255,255,255,.14);transition:opacity .5s;backdrop-filter:blur(8px);white-space:nowrap}
+</style></head><body>
+<div id="pano"></div>
+<div id="top">
+ <div class="k">Sample · built for Sobha · not a Sobha product</div>
+ <div class="r">The Woods Horizon · living area</div>
+ <div class="e">Walk the developer's own render</div>
+</div>
+<div id="tag">SAMPLE<br>built by us,<br>not commissioned</div>
+<div id="hint">Drag to look around · اسحب لتنظر حولك</div>
+<div id="foot">
+ <div class="en">The developer's own visualisation of this unit type, made walkable. The walls their render does not show are built by us to match its materials and light; furniture, finishes and the view are representative.</div>
+ <div class="ar">هذه معاينة ثلاثية الأبعاد مبنية على تصوّر المطوّر نفسه لنموذج الوحدة، جُعلت قابلة للمشي داخلها. الجدران التي لا يُظهرها الرندر بنيناها نحن لتطابق خاماته وإضاءته، والأثاث والتشطيبات والإطلالة تمثيلية.</div>
+<div class="cr">Made by Mohamed Ouda · <a href="https://mohamed-oda245.github.io/flat-walk/">see the main walkable home</a></div>
+</div>
+<button id="ask">Ask about this home</button>
+<div id="sheet">
+ <div class="h"><b>Ask about The Woods Horizon</b><span id="close">close</span></div>
+ <div class="src">Answers come from the developer's brochure and from what this render shows. Finishes shown are the render's, not a specification.</div>
+ <div id="log"></div>
+ <div id="chips"></div>
+ <div id="form"><input id="q" placeholder="Type a question" autocomplete="off"><button id="send">Ask</button></div>
+</div>
+<script src="three147.min.js"></script>
+<script>
+/* ---- facts we can stand behind, from the developer's own brochure; everything else is not published ---- */
+var FACTS={
+ types:"The Woods Horizon one-bedroom types are 539 to 547 square feet, from the developer's own brochure.",
+ beds:"One-bedroom types at The Woods Horizon are 539 to 547 square feet.",
+ size:"539 to 547 square feet for the one-bedroom types, from the developer's own brochure.",
+ area:"539 to 547 square feet for the one-bedroom types.",
+ living:"This is the living area of a one-bedroom type, shown from the developer's own render.",
+ kitchen:"Not published. The brochure we hold does not show this unit's kitchen.",
+ bath:"Not published. The brochure we hold does not show this unit's bathrooms.",
+ bed:"Not published in what we hold. The brochure shows plans and one bedroom render, not this unit's bedroom.",
+ balcony:"Not published. The render does not show the balcony.",
+ parking:"Not published in the material we hold.",
+ price:"Not published here. We could not verify a price from the developer's own pages, so we do not state one.",
+ handover:"Not published here. We could not verify a handover date from the developer's own pages, so we do not state one.",
+ payment:"Not published here. Payment plans are not in the material we hold.",
+ location:"Not published here. We have not verified a location statement from the developer's own pages.",
+ amenities:"Not published here. Amenities are not in the material we hold.",
+ floorplan:"Not published. The brochure we hold does not carry a plan for this exact unit.",
+ who:"A sample we built for Sobha's marketing team. It is not a Sobha product and not commissioned by them.",
+ developer:"The Woods is a Sobha development. This page is a sample built by us, not by Sobha."
+};
+
+/* ---- what the room itself shows, from the render this page is built on ---- */
+var ROOM={
+ floor:"As the render shows: large-format pale stone floor tiles with a polished, reflective finish. That is the visualisation's finish, not a specification.",
+ wall:"As the render shows: textured grasscloth wallpaper in warm sand on the main walls, plain plaster on the returns. That is the visualisation's finish, not a specification.",
+ ceiling:"As the render shows: a flat plaster ceiling with a recessed downlight and one pendant over the living area. That is the visualisation, not a specification.",
+ light:"As the render shows: warm daylight from the full-height glazing and warm lamps in the room. Not a lighting specification.",
+ window:"As the render shows: full-height glazing in slim dark frames, a sheer and a heavier drape, opening to a planted terrace. Not a specification of the glazing or the curtain.",
+ furniture:"As the render shows: cream sofas with olive and blush cushions, a low stone table, a boucle ottoman, a black and brass floor lamp, and a large abstract artwork. Styling shown in the render, not included with the unit.",
+ dining:"As the render shows: an oak dining table on a ribbed pedestal with six cream chairs, an oak sideboard, a table lamp and framed artwork. Styling shown in the render.",
+ view:"As the render shows: a planted terrace with an olive tree, low white villas and hills beyond. That is the render's view, not a verified aspect.",
+ finishes:"As the render shows: pale polished stone floor, warm sand grasscloth walls, cream upholstery, oak joinery, dark window frames. These are the visualisation's finishes, not a specification; the brochure we hold does not list them.",
+ size_room:"Not published for a single room. The brochure gives 539 to 547 square feet for the one-bedroom types, with no room-by-room breakdown."
+};
+var ROOMKEYS=[['floor','tile','marble','stone floor','floor finish','أرضية','بلاط'],['wall','paint','wallpaper','جدار','ورق حائط'],
+ ['ceiling','سقف'],['light','lamp','chandelier','pendant','إضاءة','نجفة'],['window','glazing','curtain','glass','شباك','نافذة','ستارة'],
+ ['furniture','sofa','couch','chair','table','ottoman','كنب','أثاث','كرسي','ترابيزة'],['dining','dining','سفرة','طعام'],
+ ['view','terrace','outside','garden','إطلالة','تراس'],['finish','material','materials','تشطيب','خامات'],['room size','size of the room']];
+
+var KEYS=[
+ ['price','price','cost','how much','سعر','كام'],
+ ['handover','handover','delivery','ready','تسليم'],
+ ['payment','payment','installment','deposit','تقسيط','مقدم'],
+ ['floorplan','floor plan','layout','plan','مخطط'],
+ ['types','square','sq ft','size','area','how big','big','مساحة','كبير','متر'],
+ ['beds','bed','bedroom','غرف','غرفة'],
+ ['bath','bath','bathroom','حمام'],
+ ['kitchen','kitchen','مطبخ'],
+ ['balcony','balcony','بلكونة','تراس'],
+ ['parking','parking','garage','باركنج','جراج'],
+ ['location','location','where','compound','فين','موقع','كمبوند'],
+ ['amenities','amenit','gym','pool','نادي','حمام سباحة'],
+ ['who','who made','sample','built','this page','made this','مين','عينة'],
+ ['developer','developer','sobha','مطور']
+];
+function answer(t){
+ var s=(t||'').toLowerCase();
+ for(var i=0;i<KEYS.length;i++){
+  for(var j=1;j<KEYS[i].length;j++){
+   if(s.indexOf(KEYS[i][j])>=0){
+    var k=KEYS[i][0];
+    if(k==='price'||k==='handover'||k==='payment') return FACTS[k];
+    if(k==='types') return FACTS.types;
+    return FACTS[k]||"Not published here. That is not in the developer's own material we hold, so we do not state it.";
+   }
+  }
+ }
+ for(var r=0;r<ROOMKEYS.length;r++){
+  for(var q=0;q<ROOMKEYS[r].length;q++){ if(s.indexOf(ROOMKEYS[r][q])>=0) return ROOM[ROOMKEYS[r][0]]||ROOM.finishes; }
+ }
+ return "Not published, and not visible in this room. We answer from the developer's own brochure and from what this render shows, and that is in neither.";
+}
+var log=document.getElementById('log');
+function add(q,a){var d=document.createElement('div');d.className='q';d.textContent=q;log.appendChild(d);
+ var e=document.createElement('div');e.className='a'+(a.indexOf('Not published')===0?' np':'');e.textContent=a;log.appendChild(e);log.scrollTop=log.scrollHeight;}
+var chips=document.getElementById('chips');
+['What is the floor?','What is the view?','How big is it?','Price?','Handover?'].forEach(function(t){
+ var b=document.createElement('button');b.textContent=t;b.onclick=function(){add(t,answer(t));};chips.appendChild(b);});
+document.getElementById('send').onclick=function(){var i=document.getElementById('q');var t=i.value.trim();if(!t)return;add(t,answer(t));i.value='';};
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('send').click();});
+document.getElementById('ask').onclick=function(){document.getElementById('sheet').classList.add('on');
+ if(!log.childNodes.length) add('How big is the one-bedroom?',FACTS.types);};
+document.getElementById('close').onclick=function(){document.getElementById('sheet').classList.remove('on');};
+
+/* ---- sphere ---- */
+var pano=document.getElementById('pano'),canvas,renderer,scene,camera,tex,shown=false;
+var HFOV=72,FOV=110,PITCH_MAX=42*Math.PI/180,yaw=0,pitch=0;
+function vfov(){var a=innerWidth/innerHeight;return 2*Math.atan(Math.tan(HFOV*Math.PI/360)/a)*180/Math.PI;}
+function initGL(){
+ canvas=document.createElement('canvas');canvas.id='gl';
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){renderer=null;return false;}
+ if(!renderer||!renderer.getContext()){renderer=null;return false;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+ renderer.setSize(innerWidth,innerHeight,false);
+ if('outputEncoding' in renderer) renderer.outputEncoding=THREE.sRGBEncoding;
+ pano.appendChild(canvas);
+ scene=new THREE.Scene();FOV=vfov();camera=new THREE.PerspectiveCamera(FOV,innerWidth/innerHeight,1,1200);
+ camera.rotation.order='YXZ';
+ var geo=new THREE.SphereGeometry(500,48,32);geo.scale(-1,1,1);
+ tex=new THREE.TextureLoader().load('room-4096.jpg',function(t){if('encoding' in t)t.encoding=THREE.sRGBEncoding;draw();});
+ scene.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex})));
+ return true;
+}
+function draw(){if(!renderer)return;camera.rotation.y=yaw;camera.rotation.x=pitch;renderer.render(scene,camera);
+ if(!shown){shown=true;canvas.style.opacity='1';}}
+function onResize(){if(!renderer)return;FOV=vfov();camera.fov=FOV;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);draw();}
+addEventListener('resize',onResize);
+var usingGL=initGL();if(usingGL)draw();
+var dragging=false,lx=0,ly=0,moved=0;
+pano.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;moved=0;});
+addEventListener('pointermove',function(e){
+ if(!dragging)return;
+ var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(usingGL){var hf=2*Math.atan(Math.tan(FOV*Math.PI/360)*camera.aspect);
+  yaw+=dx/innerWidth*hf;pitch+=dy/innerHeight*(FOV*Math.PI/180);
+  pitch=Math.max(-PITCH_MAX,Math.min(PITCH_MAX,pitch));draw();}
+});
+addEventListener('pointerup',function(){dragging=false;});
+setTimeout(function(){var h=document.getElementById('hint');if(h){h.style.opacity=0;setTimeout(function(){h.remove()},700);}},2800);
+window.__viewer={mode:usingGL?'gl':'flat',get yaw(){return yaw*180/Math.PI;},get pitch(){return pitch*180/Math.PI;},
+ setView:function(y,p){yaw=y*Math.PI/180;pitch=(p||0)*Math.PI/180;draw();},ask:answer};
+</script></body></html>
