@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unit facts for the walkable assistant",
+  "description": "Everything the assistant is allowed to say about a unit. Omit a field rather than guess: the assistant then says it does not have that figure.",
+  "type": "object",
+  "required": [
+    "project",
+    "unit",
+    "source",
+    "sourceUrl"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Compound and phase, as the developer writes it."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Built area and any outdoor area, e.g. '170 m2 built + 75 m2 garden'."
+    },
+    "beds": {
+      "type": "string",
+      "description": "Bedrooms, spelled out."
+    },
+    "baths": {
+      "type": "string"
+    },
+    "finish": {
+      "type": "string",
+      "description": "Finishing status in the market's own words."
+    },
+    "price": {
+      "type": "string",
+      "description": "One total price. Never a range, never a guess."
+    },
+    "perMeter": {
+      "type": "string"
+    },
+    "ready": {
+      "type": "string",
+      "description": "Delivery or availability date."
+    },
+    "payment": {
+      "type": "string",
+      "description": "Payment plan, if published."
+    },
+    "status": {
+      "type": "string",
+      "description": "available / reserved / sold, as published."
+    },
+    "serviceCharge": {
+      "type": "string"
+    },
+    "developer": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "string",
+      "description": "Broker name and number to show on the page."
+    },
+    "permit": {
+      "type": "string",
+      "description": "Registration or permit line required in the market."
+    },
+    "source": {
+      "type": "string",
+      "description": "Where every figure above came from, named on the page."
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "rooms": {
+      "type": "array",
+      "description": "Anchor points so 'take me to the kitchen' can work. Use entry:true for the door.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "description": "Broker Arabic, not a literal translation."
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words a buyer might use for this room."
+          },
+          "x": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "pitch": {
+            "type": "number"
+          },
+          "entry": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "description": "The unit's floor plan as rooms in metres: rect [x0,z0,x1,z1]. Rendered as the plan panel. walkable=true only for rooms that exist as 3D and can be walked.",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "string"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "rect"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "label2": {
+                "type": "string"
+              },
+              "dims": {
+                "type": "string"
+              },
+              "rect": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "walkable": {
+                "type": "boolean"
+              },
+              "wet": {
+                "type": "boolean"
+              },
+              "outdoor": {
+                "type": "boolean"
+              },
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

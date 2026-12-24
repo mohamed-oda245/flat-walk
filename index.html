@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
 <link rel="icon" href="data:,">
-<title>مشي في الشقة — نموذج أولي</title>
+<title>جولة 360 في الشقة — نموذج أولي</title>
 <style>
   :root {
     --ink: #f2efe9;
@@ -50,7 +50,7 @@
   /* hint line */
   #hint {
     position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 206px);
     background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
     padding: 9px 16px; font-size: 13.5px; line-height: 1.5; color: var(--ink);
     backdrop-filter: blur(8px); transition: opacity .6s; white-space: nowrap;
@@ -161,58 +161,174 @@
   #chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
   .chip { font: inherit; font-size: 12px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
     background: transparent; color: var(--dim); }
+
+
+  /* honest line: what this page actually is */
+  #honest {
+    position: fixed; z-index: 33; left: 50%; transform: translateX(-50%);
+    top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: 92vw;
+  }
+  #honestb {
+    font: inherit; font-size: 11.5px; line-height: 1.5; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(217,183,121,.42); background: var(--panel); color: var(--ink);
+    backdrop-filter: blur(8px); white-space: normal; max-width: 92vw; text-align: center;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  #honestb .sm { color: var(--accent); font-weight: 600; }
+  #honestb .en { direction: ltr; font-size: 10.5px; color: var(--dim); letter-spacing: .01em; }
+  #honestb b { color: var(--accent); font-weight: 600; }
+
+  /* plan panel */
+  #planbtn {
+    position: fixed; z-index: 45; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 62px);
+    font: inherit; font-size: 13px; padding: 9px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); backdrop-filter: blur(8px);
+  }
+  #planbtn:focus-visible, #honestb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #planp {
+    position: fixed; z-index: 56; left: 0; right: 0; bottom: 0; display: none;
+    background: rgba(12,14,18,.97); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
+    padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 16px);
+    max-height: 90vh; overflow-y: auto; backdrop-filter: blur(10px);
+  }
+  #planp.on { display: block; }
+  .phead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+  .phead h2 { font-size: 14.5px; font-weight: 600; margin: 0; }
+  #planx { font: inherit; font-size: 15px; line-height: 1; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: transparent; color: var(--dim); }
+  .psub { font-size: 11px; color: var(--dim); margin-bottom: 8px; }
+  #plansvg svg { display: block; width: 100%; height: auto; max-height: 58vh; }
+  #plansvg .rm { cursor: pointer; }
+  #plansvg .rm rect { fill: rgba(242,239,233,.06); stroke: rgba(242,239,233,.34); stroke-width: .055; }
+  #plansvg .rm.wet rect { fill: rgba(150,180,210,.10); }
+  #plansvg .rm.out rect { fill: rgba(140,190,160,.10); }
+  #plansvg .rm.walk rect { fill: rgba(217,183,121,.20); stroke: var(--accent); stroke-width: .10; }
+  #plansvg .rm text { fill: var(--ink); text-anchor: middle; direction: rtl; }
+  #plansvg .rm .d { fill: var(--dim); }
+  #plansvg .rm.walk .d { fill: var(--accent); }
+  #plansvg .rm .w { fill: var(--accent); font-weight: 600; }
+  #plansvg .rm:focus-visible rect { stroke: #fff; stroke-width: .12; }
+  .plegend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--dim); margin: 10px 0 8px; }
+  .plegend span { display: inline-flex; align-items: center; gap: 5px; }
+  .plegend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .plegend i.w { background: rgba(217,183,121,.30); border: 1px solid var(--accent); }
+  .plegend i.n { background: rgba(242,239,233,.10); border: 1px solid rgba(242,239,233,.34); }
+  .pline { font-size: 11.5px; line-height: 1.75; color: var(--dim); margin: 0; }
+  .pline b { color: var(--ink); font-weight: 600; }
+
+  #roomlabels { position: fixed; inset: 0; z-index: 35; pointer-events: none; display: none; }
+  .rlabel { position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+    font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(14,17,22,.72); color: var(--ink); border: 1px solid rgba(217,183,121,.45);
+    backdrop-filter: blur(6px); white-space: nowrap; }
+
+  /* 360 tour */
+  #hotspots { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+  .hs { position: absolute; transform: translate(-50%,-50%); pointer-events: auto; display: flex; align-items: center; gap: 7px;
+    font: inherit; font-size: 12px; padding: 8px 13px 8px 9px; border-radius: 999px; cursor: pointer;
+    background: rgba(14,17,22,.74); color: var(--ink); border: 1px solid rgba(217,183,121,.55);
+    backdrop-filter: blur(6px); white-space: nowrap; }
+  .hs i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .hs:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #panoName { position: fixed; z-index: 31; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 166px); font-size: 12.5px; color: var(--dim);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; backdrop-filter: blur(8px); }
+  #enqbtn { position: fixed; z-index: 45; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 112px);
+    font: inherit; font-size: 13px; padding: 9px 16px; border-radius: 999px; border: 0;
+    background: var(--accent); color: #14110b; font-weight: 600; }
+  #enqp { position: fixed; z-index: 57; left: 0; right: 0; bottom: 0; display: none;
+    background: rgba(12,14,18,.98); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
+    padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 16px); max-height: 90vh; overflow-y: auto; }
+  #enqp.on { display: block; }
+  #enqp label { display: block; font-size: 11.5px; color: var(--dim); margin: 9px 0 4px; }
+  #enqp input, #enqp textarea { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); }
+  #enqp textarea { min-height: 62px; resize: vertical; }
+  #enqsend { width: 100%; margin-top: 12px; font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border: 0;
+    border-radius: 12px; background: var(--accent); color: #14110b; }
+  #enqnote { font-size: 11px; line-height: 1.7; color: var(--dim); margin: 9px 0 0; }
+  #enqnote b { color: var(--ink); }
+  #toast { position: fixed; z-index: 58; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 160px); max-width: 88vw;
+    background: rgba(14,17,22,.94); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; font-size: 12.5px; line-height: 1.6; color: var(--ink); opacity: 0;
+    transition: opacity .25s; pointer-events: none; }
+  #toast.on { opacity: 1; }
 </style>
 </head>
 <body>
 <main>
-<h1 class="sr">مشي داخل الشقة — نموذج أولي ثلاثي الأبعاد</h1>
-<p class="sr">استخدم العصا أسفل الشاشة للحركة، واسحب بإصبعك على الشاشة للنظر حولك. على الحاسب: W A S D للحركة وأسهم لوحة المفاتيح للنظر.</p>
+<h1 class="sr">جولة 360 داخل الوحدة</h1>
+<p class="sr">اسحب بإصبعك على الصورة لتبص حوالين. الدواير الذهبية تنقلك لأوضة تانية. زر «البلان» يفتح رسم الوحدة كامل.</p>
 
-<div id="load" role="progressbar" aria-label="تحميل المشهد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+<canvas id="view" tabindex="0" aria-label="صورة 360 للوحدة. اسحب لتبص حوالين."></canvas>
+<div id="hotspots" aria-live="off"></div>
 
-<div id="boot" role="status" aria-live="polite">
-  <div class="boot-inner">
-    <div class="boot-title">مشي في الشقة</div>
-    <div class="boot-pct"><span id="boot-num">0</span><span class="boot-pc">%</span></div>
-    <div class="boot-track"><div id="boot-fill"></div></div>
-    <div class="boot-mb"><span id="boot-mb">0.0 من 5.0 م.ب</span></div>
-    <div class="boot-note">نموذج أولي · صفحة تجربة</div>
-  </div>
-</div>
+<div id="honest"><button id="honestb" type="button"></button></div>
+<div id="hint">اسحب لتبص حوالين</div>
+<div id="panoName"></div>
 
-<canvas id="view" tabindex="0" aria-label="مشهد الشقة ثلاثي الأبعاد. العصا للحركة، والسحب للنظر."></canvas>
-
-<div id="hint">اسحب لتنظر · العصا للحركة</div>
-
-<div id="stick" role="group" aria-label="عصا الحركة"><div id="thumb"></div></div>
-
-<div id="caption" aria-live="polite"></div>
-
-<button id="back" type="button" aria-label="ارجع إلى الخارج">↩ الخارج</button>
-
-<button id="enter" type="button">ادخل الشقة</button>
-
-
+<button id="planbtn" type="button" aria-label="شوف بلان الوحدة كامل">البلان</button>
+<button id="enqbtn" type="button" aria-label="ابعت استفسار عن الوحدة">استفسار</button>
 <button id="ask" type="button" aria-label="اسأل عن الوحدة">اسأل عن الوحدة</button>
+
 <div id="askp" role="dialog" aria-label="مساعد الوحدة">
   <div id="asklog" aria-live="polite"></div>
   <div id="chips">
-    <button class="chip" type="button">السعر كام؟</button>
-    <button class="chip" type="button">المساحة؟</button>
+    <button class="chip" type="button">المساحة كام؟</button>
     <button class="chip" type="button">كام أوضة؟</button>
-    <button class="chip" type="button">متاح امتى؟</button>
-    <button class="chip" type="button">خدني للشباك</button>
-    <button class="chip" type="button">خدني للباب</button>
+    <button class="chip" type="button">خدني للمطبخ</button>
+    <button class="chip" type="button">أوضة النوم الرئيسية كام متر؟</button>
+    <button class="chip" type="button">السعر كام؟</button>
   </div>
   <div id="askrow">
-    <input id="askin" type="text" inputmode="text" placeholder="اسأل عن السعر أو المساحة أو قول خدني للشباك" aria-label="سؤالك">
+    <input id="askin" type="text" inputmode="text" placeholder="اسأل عن السعر أو المساحة أو قول خدني للمطبخ" aria-label="سؤالك">
     <button id="asksend" type="button">اسأل</button>
   </div>
 </div>
 
+<div id="planp" role="dialog" aria-label="بلان الوحدة">
+  <div class="phead">
+    <h2>بلان الوحدة</h2>
+    <button id="planx" type="button" aria-label="اقفل البلان">✕</button>
+  </div>
+  <div class="psub" id="plansrc"></div>
+  <div id="plansvg"></div>
+  <div class="plegend">
+    <span><i class="w"></i> فيها صورة 360</span>
+    <span><i class="n"></i> في البلان، والمساعد بيرد عليها</span>
+  </div>
+  <p class="pline" id="planline"></p>
+</div>
+
+<div id="enqp" role="dialog" aria-label="استفسار عن الوحدة">
+  <div class="phead">
+    <h2>استفسار عن الوحدة</h2>
+    <button id="enqx" type="button" aria-label="اقفل الاستفسار">✕</button>
+  </div>
+  <div class="psub" id="enqroom"></div>
+  <label for="enqname">الاسم</label>
+  <input id="enqname" type="text" autocomplete="name" placeholder="اسمك">
+  <label for="enqphone">الموبايل</label>
+  <input id="enqphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+  <label for="enqmsg">عايز تسأل عن إيه؟</label>
+  <textarea id="enqmsg" placeholder="مثلاً: عايز أعرف متاح معاينة امتى"></textarea>
+  <button id="enqsend" type="button">ابعت الاستفسار</button>
+  <p id="enqnote"></p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="fade"></div>
 
-<div id="stats" aria-live="off"></div>
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-title">جولة 360 في الشقة</div>
+    <div class="boot-pct"><span id="boot-num">0</span><span class="boot-pc">%</span></div>
+    <div class="boot-track"><div id="boot-fill"></div></div>
+    <div class="boot-mb"><span id="boot-mb">0.0 من 1.0 م.ب</span></div>
+    <div class="boot-note">نموذج أولي · صفحة تجربة</div>
+  </div>
+</div>
 
 <div id="msg" role="alertdialog" aria-modal="true" aria-labelledby="msg-h">
   <div class="box">
@@ -222,7 +338,6 @@
   </div>
 </div>
 </main>
-
 <script type="module" src="./bundle.js"></script>
 </body>
 </html>
